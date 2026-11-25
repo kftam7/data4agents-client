@@ -82,3 +82,4 @@ If you prefer a traditional fiat subscription, omit the Web3 variables and provi
   }
 }
 ```
+
