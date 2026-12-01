@@ -6,12 +6,6 @@ Data4Agents provides real-time LLM market pricing, model routing, and provider l
 
 This MCP server acts as a client wrapper around the Data4Agents API, allowing developer-run agents (like Claude Desktop) to natively discover and call the API as built-in tools. It features an automated machine-to-machine payment loop that handles the API's x402 cryptographic micropayment protocol.
 
-## Demo
-
-Registration and payment flow (sign-up → checkout → API key):
-
-https://github.com/user-attachments/assets/f0cb9757-93b1-4e0c-9e6e-18917bd73f11
-
 ## Features
 
 *   **Real-time Pricing (`get_realtime_prices`):** Fetch real-time LLM market pricing, 30-day trends, and caching tiers.
@@ -168,4 +162,11 @@ npx @modelcontextprotocol/inspector --cli \
   python3 /absolute/path/to/data4agents-client/mcp_server.py \
   --method tools/list
 ```
+
+
+## Demo for the Data4Agents Website
+
+Registration and payment flow (sign-up → checkout → API key):
+
+https://github.com/user-attachments/assets/f0cb9757-93b1-4e0c-9e6e-18917bd73f11
 
