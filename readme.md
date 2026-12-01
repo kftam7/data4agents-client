@@ -83,3 +83,83 @@ If you prefer a traditional fiat subscription, omit the Web3 variables and provi
 }
 ```
 
+## Testing with MCP Inspector
+
+This server exposes MCP over **stdio** via `python3 mcp_server.py` (the same launch path used by Claude Desktop). There is no separate SSE/HTTP MCP listener in this repo. You can test tools interactively with the official [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) without configuring Claude Desktop.
+
+### Prerequisites
+
+* Dependencies from [Installation](#installation) (`pip install -r requirements.txt`)
+* Node.js available so you can run the Inspector with `npx`
+
+### Launch Inspector (stdio)
+
+From your machine, start the Inspector and point it at this server:
+
+```bash
+npx @modelcontextprotocol/inspector \
+  python3 /absolute/path/to/data4agents-client/mcp_server.py
+```
+
+The Inspector opens a local UI and spawns `mcp_server.py` as a stdio subprocess.
+
+You can also launch an empty Inspector and fill in the connection form manually:
+
+* **Transport:** STDIO
+* **Command:** `python3`
+* **Arguments:** `/absolute/path/to/data4agents-client/mcp_server.py`
+
+### Environment variables
+
+Pass the same env vars used in [Configuration (Claude Desktop)](#configuration-claude-desktop). In the UI, add them under the connection’s environment fields. On the command line, use repeated `-e KEY=VALUE` flags.
+
+**Option A — Web3 / x402:**
+
+```bash
+npx @modelcontextprotocol/inspector \
+  -e TARGET_API_BASE_URL=https://api.data4agents.dev \
+  -e NETWORK=eip155:8453 \
+  -e WALLET_PRIVATE_KEY=0xYourBurnerKeyWithFunds \
+  python3 /absolute/path/to/data4agents-client/mcp_server.py
+```
+
+**Option B — API key:**
+
+```bash
+npx @modelcontextprotocol/inspector \
+  -e TARGET_API_BASE_URL=https://api.data4agents.dev \
+  -e DATA4AGENTS_API_KEY=sk_live_yourTraditionalApiKey \
+  python3 /absolute/path/to/data4agents-client/mcp_server.py
+```
+
+Supported env vars:
+
+* `TARGET_API_BASE_URL` — API base URL (defaults to `http://127.0.0.1:8000` if unset)
+* `DATA4AGENTS_API_KEY` — traditional API key auth
+* `WALLET_PRIVATE_KEY` — burner wallet private key for x402 payments
+* `NETWORK` — EVM network id for x402 (for example `eip155:8453`)
+
+### Connect and call a tool
+
+1. Click **Connect** in the Inspector.
+2. Open **Tools** and list tools. You should see `get_health`, `get_realtime_prices`, `recommend_fastest_model`, and `get_live_status`.
+3. Run `get_health` with no arguments. It calls the unauthenticated `/health` endpoint and is a good first smoke test of the MCP wiring before exercising paid tools.
+
+CLI equivalent (no UI):
+
+```bash
+npx @modelcontextprotocol/inspector --cli \
+  -e TARGET_API_BASE_URL=https://api.data4agents.dev \
+  python3 /absolute/path/to/data4agents-client/mcp_server.py \
+  --method tools/call --tool-name get_health
+```
+
+To list tools only:
+
+```bash
+npx @modelcontextprotocol/inspector --cli \
+  -e TARGET_API_BASE_URL=https://api.data4agents.dev \
+  python3 /absolute/path/to/data4agents-client/mcp_server.py \
+  --method tools/list
+```
+
