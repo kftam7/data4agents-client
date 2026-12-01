@@ -10,7 +10,7 @@ This MCP server acts as a client wrapper around the Data4Agents API, allowing de
 
 Registration and payment flow (sign-up → checkout → API key):
 
-VIDEO_URL_PLACEHOLDER
+https://github.com/user-attachments/assets/f0cb9757-93b1-4e0c-9e6e-18917bd73f11
 
 ## Features
 
