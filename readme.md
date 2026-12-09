@@ -32,6 +32,10 @@ This MCP server acts as a client wrapper around the Data4Agents API, allowing de
     ```bash
     pip install -r requirements.txt
     ```
+    This pins `mcp` to **1.x** (`mcp>=1.2,<2`). `mcp_server.py` uses `FastMCP`, which was removed in mcp 2.x. If you already installed mcp 2 into the venv, reinstall with:
+    ```bash
+    pip install -U 'mcp>=1.2,<2'
+    ```
 
 ## Configuration (Claude Desktop)
 
