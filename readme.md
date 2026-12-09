@@ -138,6 +138,17 @@ Supported env vars:
 * `DATA4AGENTS_API_KEY` — traditional API key auth
 * `WALLET_PRIVATE_KEY` — burner wallet private key for x402 payments
 * `NETWORK` — EVM network id for x402 (for example `eip155:8453`)
+* `X402_SESSION_SPEND_LIMIT_USDC` — optional per-process USDC cap for autonomous x402 calls (default `0.05`). When reached, paid tools refuse further wallet spend until the MCP process restarts.
+
+### x402 payment safeguards (MCP)
+
+When using `WALLET_PRIVATE_KEY` (no API key):
+
+* HTTP client timeout is **30s** (aligned with API settle), not httpx’s 5s default.
+* Successful and failed paid responses append a `[x402] paid … tx … do not retry` note from the API `PAYMENT-RESPONSE` header when present.
+* A per-session spend counter blocks further x402 calls once `X402_SESSION_SPEND_LIMIT_USDC` would be exceeded.
+
+These reduce accidental double-charges when a model retries after a post-payment error. They do **not** make the Data4Agents API return a cached body for a reused payment nonce.
 
 ### Connect and call a tool
 

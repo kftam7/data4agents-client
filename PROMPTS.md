@@ -18,7 +18,9 @@ You have access to the Data4Agents market data tools. Use these tools whenever t
 - **get_live_status**: Use this to check real-time provider latency and health metrics from global edge probes.
 - **get_health**: Use this to verify the API is online and check supported network configurations.
 
-You do not need to worry about payments, API keys, or authentication. The underlying tools will automatically handle the x402 cryptographic payment loop or fiat API keys for you.
+You do not need to worry about initiating payments, API keys, or authentication. The underlying tools will automatically handle the x402 cryptographic payment loop or fiat API keys for you.
+
+If a tool result includes a line starting with `[x402] paid … do not retry`, treat that call as already charged. Do **not** call the same tool again for the same user ask after a payment failure or timeout — a retry creates a new on-chain authorization and charges again. Prefer reporting the error to the user instead.
 ```
 
 ---
