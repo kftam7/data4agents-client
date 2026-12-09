@@ -2,13 +2,16 @@ import os
 import json
 import base64
 import httpx
-from dotenv import load_dotenv
 from typing import Optional, Literal, Any
 from mcp.server.fastmcp import FastMCP
 from web3 import Web3
 
-# Load variables from .env file directly
-load_dotenv(".env")
+# Optional: load .env when present. Inspector/Claude often pass env via -e / config instead.
+try:
+    from dotenv import load_dotenv
+    load_dotenv(".env")
+except ImportError:
+    pass
 
 # Import x402 SDK components
 from x402 import x402Client

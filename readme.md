@@ -116,11 +116,12 @@ Pass the same env vars used in [Configuration (Claude Desktop)](#configuration-c
 **Option A — Web3 / x402:**
 
 ```bash
+# Prefer the venv python that has requirements installed (not bare system python3)
 npx @modelcontextprotocol/inspector \
   -e TARGET_API_BASE_URL=https://api.data4agents.dev \
   -e NETWORK=eip155:8453 \
   -e WALLET_PRIVATE_KEY=0xYourBurnerKeyWithFunds \
-  python3 /absolute/path/to/data4agents-client/mcp_server.py
+  "$(pwd)/.venv/bin/python" "$(pwd)/mcp_server.py"
 ```
 
 **Option B — API key:**

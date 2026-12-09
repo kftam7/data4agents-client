@@ -2,3 +2,4 @@ mcp
 web3
 httpx
 x402
+python-dotenv
